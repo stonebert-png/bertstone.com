@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Move Fast, Keep Receipts · Bert Stone</title>
+<style>
+:root {
+  --ivory: #FAF9F5; --white: #FFFFFF; --slate: #141413;
+  --clay: #D97757; --olive: #788C5D; --rust: #B04A3F; --oat: #E3DACC;
+  --gray-150: #F0EEE6; --gray-300: #D1CFC5; --gray-500: #87867F; --gray-700: #3D3D3A;
+  --border: 1.5px solid var(--gray-300);
+  --radius-panel: 12px; --radius-pill: 999px;
+  --serif: ui-serif, Georgia, "Times New Roman", serif;
+  --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  background: var(--ivory); color: var(--gray-700);
+  font-family: var(--sans); line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  padding: 0 20px 100px;
+}
+.page { max-width: 760px; margin: 0 auto; }
+.nav {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 22px 0; border-bottom: var(--border);
+}
+.nav .brand { font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; color: var(--gray-700); }
+.nav .brand b { color: var(--clay); font-weight: 600; }
+.nav .links { display: flex; gap: 22px; }
+.nav .links a { text-decoration: none; color: var(--gray-500); font-family: var(--mono); font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; }
+.nav .links a:hover { color: var(--clay); }
+article { padding: 56px 0 24px; }
+.eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gray-500); }
+h1 { font-family: var(--serif); font-weight: 500; letter-spacing: -0.01em; color: var(--slate); font-size: 40px; line-height: 1.15; margin: 14px 0 10px; }
+.byline { font-family: var(--mono); font-size: 12px; color: var(--gray-500); margin-bottom: 34px; }
+.byline .cat { color: var(--clay); text-transform: uppercase; letter-spacing: 0.05em; }
+.body p { font-size: 18px; color: var(--gray-700); margin-bottom: 22px; }
+.body p strong { color: var(--slate); font-weight: 600; }
+.body h2 { font-family: var(--serif); font-weight: 500; color: var(--slate); font-size: 26px; line-height: 1.25; margin: 38px 0 14px; }
+.sources { margin-top: 40px; padding-top: 30px; border-top: var(--border); }
+.sources h3 { font-family: var(--mono); font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--gray-500); margin-bottom: 14px; }
+.sources ul { list-style: none; font-size: 14px; color: var(--gray-500); }
+.sources li { margin-bottom: 10px; line-height: 1.5; }
+footer { margin-top: 40px; padding: 40px 0 20px; border-top: var(--border); display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12px; color: var(--gray-500); }
+footer a { color: var(--gray-500); text-decoration: none; }
+footer a:hover { color: var(--clay); }
+@media (max-width: 640px) {
+  h1 { font-size: 30px; }
+  .nav .links a:not(.cta) { display: none; }
+}
+</style>
+<meta name="description" content="AI agents are in production but accountability is not. New surveys show 90% of organizations lack formal ownership, 99% report agent incidents, and only 6% have kill-switch controls.">
+<link rel="canonical" href="https://bertstone.com/blog/move-fast-keep-receipts">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Bert Stone">
+<meta property="og:title" content="Move Fast, Keep Receipts">
+<meta property="og:description" content="AI agents are in production. Accountability is not. Survey data shows most organizations lack governance controls for their AI agent fleets.">
+<meta property="og:url" content="https://bertstone.com/blog/move-fast-keep-receipts">
+<meta property="og:image" content="https://bertstone.com/bertstone-headshot-square.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Move Fast, Keep Receipts">
+<meta name="twitter:description" content="AI agents are in production. Accountability is not. Survey data shows most organizations lack governance controls for their AI agent fleets.">
+<meta name="twitter:image" content="https://bertstone.com/bertstone-headshot-square.jpg">
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "4469d44e3ff94a4c8dab7040d3dd76eb"}'></script><!-- End Cloudflare Web Analytics -->
+</head>
+<body>
+<div class="page">
+  <nav class="nav">
+    <div class="brand">bert<b>stone</b>.com</div>
+    <div class="links">
+      <a href="/">Home</a>
+      <a href="/#blog">Blog</a>
+      <a href="https://github.com/stonebert-png">GitHub</a>
+      <a href="/bert-stone-resume.pdf">Resume</a>
+    </div>
+  </nav>
+
+  <article>
+    <div class="eyebrow">Field Notes</div>
+    <h1>Move Fast, Keep Receipts</h1>
+    <div class="byline">2026-12-17 &nbsp;·&nbsp; <span class="cat">Ops</span></div>
+
+    <div class="body">
+      <p>The question every technology leader is asking right now is not "should we deploy AI agents?" It's "how do we keep moving fast while ensuring receipts and governance?"</p>
+      <p>The data from this month says most organizations are answering that question badly.</p>
+      <h2>The problem in one sentence</h2>
+      <p>AI agents are in production. Accountability is not.</p>
+      <p>A <a href="https://www.gravitee.io/state-of-ai-agent-security">survey of 900 senior technology leaders</a> across the UK and US found that 9 in 10 organizations have no one formally accountable for their agents. Most cannot trace or stop what those agents do. The average enterprise now runs thousands of agents in production. Gartner predicts the average Fortune 500 company will have more than 150,000 agents in use by 2028, up from fewer than 15 in 2025.</p>
+      <p>And the incidents are already happening. Security incidents are skyrocketing: 81% of organizations have faced an agent-related incident in the past year, with 37% resulting in data exposure or security breaches and 33% causing cascading system failures. The average organization experienced 54 incidents last year.</p>
+      <p>Speed is not the problem. Visibility is.</p>
+      <h2>What "receipts" actually means</h2>
+      <p>Receipts are not paperwork. They are the operational proof that you know what your agents are doing, who owns them, and how to stop them when they go wrong.</p>
+      <p>Accountability for an AI agent requires six things:</p>
+      <p>1. <strong>Identity.</strong> Each agent has its own identity, not a shared account or borrowed credential. Only 17% of organizations do this.</p>
+      <p>2. <strong>Ownership.</strong> A named person answers for the agent. Only 9.5% have this.</p>
+      <p>3. <strong>Purpose and limits.</strong> The agent's scope is defined and enforced. Only 29.5% have this.</p>
+      <p>4. <strong>Access enforcement.</strong> Least privilege, not broad standing access. Most grant broad access to get agents working, then never tighten it.</p>
+      <p>5. <strong>Traceability.</strong> Actions can be audited. Most cannot.</p>
+      <p>6. <strong>Kill switch.</strong> The agent can be stopped when something goes wrong. Only 6% could cut off a rogue agent's access to all systems within an hour.</p>
+      <p>That last number is the one that should keep you up at night. <a href="https://fortune.com/2026/12/11/ai-agents-ey-survey-near-misses-controls/">Ninety-nine percent</a> of organizations using AI agents reported at least one issue or near miss in the past twelve months that required intervention. Only 6% reported what EY calls an "agentic chain of control": the ability to monitor agents, detect runaway behavior, and recover from incorrect actions across most or all of them.</p>
+      <p>The rest are not moving fast. They are moving blind.</p>
+      <h2>Shadow agents are the bigger blind spot than shadow IT ever was</h2>
+      <p>Eighty-seven percent of security leaders <em>claim</em> full visibility into every AI agent in use. But <a href="https://sdtimes.com/agentic-ai/enterprises-face-growing-threat-as-ai-agents-repeat-security-incidents-harness-report-finds/">sixty-six percent</a> also said they had discovered agents that security teams did not know about, in software development, coding, and testing. Sixty-two percent found them in customer service, sales, or marketing.</p>
+      <p>The claim and the discovery cannot both be true. The visibility is an illusion.</p>
+      <p>The difference is not just that agents exist without oversight. Shadow IT is a data leak risk. Shadow agents are an execution risk. They read data, then take action on it. They write code, move data, call tools, and initiate business processes. A shadow IT tool stores information. A shadow agent acts on your behalf without your knowledge.</p>
+      <p>Seventy-one percent say employees deploy agents faster than security teams can assess them. In around a third of organizations, teams such as sales, HR, and customer service can deploy agents without formal IT or security approval.</p>
+      <h2>The shift that works</h2>
+      <p>The organizations getting this right are not the ones that slowed down. They are the ones that built governance into deployment rather than treating it as a gate before deployment.</p>
+      <p>The pattern:</p>
+      <p><strong>Centralized identity and policy enforcement.</strong> A <a href="https://www.bcg.com/publications/2026/how-cios-govern-ai-agents-at-scale">governance layer</a> sits above every platform, providing common identity, visibility, and control without limiting what teams can build. Centralized authentication, role-based access control, conditional access policies, and audit trails applied consistently across every agent regardless of which platform was used to build it.</p>
+      <p><strong>Per-agent credentials instead of shared keys.</strong> Forty percent of leaders with agents in production already use per-agent credentials. Organizations running more than 20 agents are about twice as likely to route their agents through a central, governed data layer where permissions are set once and every agent inherits them.</p>
+      <p><strong>Risk-based tiered governance.</strong> Not one-size-fits-all bureaucracy. Fast, ring-fenced sandbox experimentation with stricter stage gates for production. Human-in-the-loop verification as the baseline control, not an afterthought.</p>
+      <p><strong>Agent discovery as a continuous function.</strong> Automated discovery tools, developer check-ins, and AI spending reconciliation with finance teams. Only 52% said developers give security teams a chance to review agents before they go into production. That number needs to move.</p>
+      <h2>The takeaway</h2>
+      <p>The organizations that treat agent governance as a strategic priority right now will be better positioned to scale AI as a durable competitive advantage. The rest will keep cleaning up incidents.</p>
+      <p>Speed and governance are not opposites. Governance is what lets you move fast without breaking things. The receipts are not the brake. They are the accelerator.</p>
+      <p>The question is not whether you can move fast. The question is whether you can prove what you moved, who owned it, and what you did when it went wrong.</p>
+      <p>That is the receipt. Start keeping it now.</p>
+    </div>
+
+    <div class="sources">
+      <h3>Sources</h3>
+      <ul>
+        <li>Gravitee, <em>The State of AI Agent Security 2026</em> (900 senior technology leaders, UK and US, October 2026)</li>
+        <li>EY agentic AI controls survey (December 2026, via Fortune)</li>
+        <li>Harness, <em>The State of AI Agent Security 2026</em> (700 security leaders globally, December 2026)</li>
+        <li>BCG, <em>How CIOs Can Govern AI Agents at Scale in 2026</em></li>
+        <li>Retool, <em>5 enterprise AI trends that defined 2026</em> (1,500+ builders and tech leaders)</li>
+      </ul>
+    </div>
+  </article>
+
+  <footer>
+    <div>bert stone</div>
+    <div><a href="/#blog">Back to the site</a></div>
+  </footer>
+</div>
+</body>
+</html>
